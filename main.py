@@ -23,7 +23,9 @@ def problems(text):
     found = []
     if not text.strip():
         found.append("entry must not be blank")
-    if "\n" in text.strip():
+    # Check the raw text, not the stripped one: a trailing newline would
+    # survive strip() but land in entry.txt as a second (empty) line.
+    if "\n" in text:
         found.append("entry must be a single line")
     if "\r" in text:
         found.append("entry must not contain carriage returns")
